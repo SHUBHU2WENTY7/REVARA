@@ -258,7 +258,7 @@ export function ExchangesTab({ onSelectExchange }: ExchangesTabProps) {
         keyExtractor={(e) => e.id}
         searchPlaceholder="Search exchange ID or collector..."
         onRowClick={(e) => onSelectExchange(e as unknown as ExchangeRequest)}
-        exportFilename="revara-trade-ins"
+        exportFilename="revra-trade-ins"
         bulkActions={[
           {
             label: "Delete Selected",

@@ -1,5 +1,5 @@
 // ==============================================================================
-// REVARA DASHBOARD — AUTHENTICATION HOOK (POWERED BY FIREBASE AUTH)
+// REVRA DASHBOARD — AUTHENTICATION HOOK (POWERED BY FIREBASE AUTH)
 // Multi-provider auth with Google, GitHub, Email/Pass and instant dev bypass
 // ==============================================================================
 

@@ -39,7 +39,7 @@ export function UnauthorizedScreen() {
           <p className="text-xs text-slate-400 leading-relaxed">
             The authenticated Firebase account (
             <strong className="text-slate-200">{unauthorizedUser?.email || "Unknown User"}</strong>
-            ) is signed in, but does not yet have administrator privileges in the REVARA Command Center.
+            ) is signed in, but does not yet have administrator privileges in the REVRA Command Center.
           </p>
         </div>
 

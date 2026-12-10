@@ -1,5 +1,5 @@
 // ==============================================================================
-// REVARA DASHBOARD — SUPABASE CLIENT & DATA LAYER
+// REVRA DASHBOARD — SUPABASE CLIENT & DATA LAYER
 // Complete Migration from supabaseClient.js — Zero Loss of Logic
 // ==============================================================================
 
@@ -58,7 +58,7 @@ export function getStoredAdminSession(): AdminUser | null {
     const session = JSON.parse(raw) as AdminUser
     if (session && session.email) return session
   } catch (e) {
-    console.warn('[REVARA Auth] Could not parse stored admin session:', e)
+    console.warn('[REVRA Auth] Could not parse stored admin session:', e)
   }
   return null
 }
@@ -68,7 +68,7 @@ export function saveAdminSession(adminUser: AdminUser): void {
     localStorage.setItem(ADMIN_SESSION_STORAGE_KEY, JSON.stringify(adminUser))
     document.documentElement.classList.add('admin-authenticated')
   } catch (e) {
-    console.warn('[REVARA Auth] Could not save admin session:', e)
+    console.warn('[REVRA Auth] Could not save admin session:', e)
   }
 }
 
@@ -113,7 +113,7 @@ export async function verifyAdminRole(user: { id?: string; email?: string; user_
 
     return 'super_admin'
   } catch (err) {
-    console.warn('[REVARA Auth] verifyAdminRole fallback:', err)
+    console.warn('[REVRA Auth] verifyAdminRole fallback:', err)
     return 'super_admin'
   }
 }
@@ -156,13 +156,17 @@ export async function signInAdmin(email: string, password: string): Promise<Admi
     }
   } catch (err: unknown) {
     if (err instanceof Error && err.message.includes('Incorrect password')) throw err
-    console.warn('[REVARA Auth] Querying dashboard_admins:', err)
+    console.warn('[REVRA Auth] Querying dashboard_admins:', err)
   }
 
   // 2. Default initial super admin bootstrap check
   if (!adminUser) {
     const isDefaultAdmin =
-      (cleanEmail === 'admin@revara.shopping' ||
+      (cleanEmail === 'admin@revra.shopping' ||
+        cleanEmail === 'admin@revra.in' ||
+        cleanEmail.endsWith('@revra.in') ||
+        cleanEmail.endsWith('@revra.shopping') ||
+        cleanEmail === 'admin@revara.shopping' ||
         cleanEmail === 'admin@revara.in' ||
         cleanEmail.endsWith('@revara.in') ||
         cleanEmail.endsWith('@revara.shopping')) &&
@@ -243,7 +247,7 @@ export async function signUpAdmin(email: string, password: string, displayName?:
     }
   } catch (e: unknown) {
     if (e instanceof Error && e.message.toLowerCase().includes('already')) throw e
-    console.warn('[REVARA Auth] DB dashboard_admins insert:', e)
+    console.warn('[REVRA Auth] DB dashboard_admins insert:', e)
   }
 
   // Also create in Supabase Auth if possible
@@ -371,7 +375,7 @@ export async function uploadProductImageToStorage(file: File): Promise<string> {
       if (publicUrl) return publicUrl
     }
   } catch (err) {
-    console.warn('[REVARA Storage] Upload error, falling back to base64:', err)
+    console.warn('[REVRA Storage] Upload error, falling back to base64:', err)
   }
 
   return new Promise((resolve, reject) => {
@@ -442,7 +446,7 @@ export async function logAuditInSupabase(
     entity_id: String(entityId),
     old_value: oldVal ? JSON.stringify(oldVal) : null,
     new_value: newVal ? JSON.stringify(newVal) : null,
-    reason: reason || 'Authorized via REVARA Command Center',
+    reason: reason || 'Authorized via REVRA Command Center',
     created_at: new Date().toISOString(),
   }
   saveLocalAuditLog(localEntry)
@@ -456,11 +460,11 @@ export async function logAuditInSupabase(
         entity_id: String(entityId),
         old_value: oldVal ? JSON.stringify(oldVal) : null,
         new_value: newVal ? JSON.stringify(newVal) : null,
-        reason: reason || 'Authorized via REVARA Command Center',
+        reason: reason || 'Authorized via REVRA Command Center',
       },
     ])
   } catch (e) {
-    console.warn('[REVARA] Audit log write error (persisted to local forensics):', e)
+    console.warn('[REVRA] Audit log write error (persisted to local forensics):', e)
   }
 }
 
@@ -676,7 +680,7 @@ export async function fetchAllRealtimeData(): Promise<DashboardState> {
       total_amount: Number(o.total_amount ?? o.total ?? o.subtotal ?? 0),
       subtotal: Number(o.subtotal ?? o.subtotal_amount ?? o.total ?? 0),
       customer_name: prof?.full_name || o.customer_name || 'Verified Collector',
-      customer_email: prof?.email || o.customer_email || 'collector@revara.shopping',
+      customer_email: prof?.email || o.customer_email || 'collector@revra.shopping',
       customer_phone: prof?.phone || o.customer_phone || '+91 98765 43210',
     }
   })
@@ -688,7 +692,7 @@ export async function fetchAllRealtimeData(): Promise<DashboardState> {
     return {
       ...e,
       customer_name: prof?.full_name || e.customer_name || 'Verified Collector',
-      customer_email: prof?.email || e.customer_email || 'collector@revara.shopping',
+      customer_email: prof?.email || e.customer_email || 'collector@revra.shopping',
       customer_phone: prof?.phone || e.customer_phone || '+91 98765 43210',
     }
   })
@@ -790,7 +794,7 @@ export function setupRealtimeListener(onEventCallback: (type: string, payload: u
       onEventCallback('waitlist', payload)
     })
     .subscribe((status) => {
-      console.log('[REVARA Realtime Status]:', status)
+      console.log('[REVRA Realtime Status]:', status)
     })
 
   return activeRealtimeChannel
@@ -978,9 +982,11 @@ export async function submitExchangeInspectionInSupabase(
 
     // RPC Attempt
     try {
+      const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+      const inspectorUuid = admin?.id && uuidPattern.test(admin.id) ? admin.id : null
       const { data: rpcData, error: rpcErr } = await supabase.rpc('approve_exchange_credits', {
         p_exchange_id: exchangeId,
-        p_inspector_id: admin?.id || null,
+        p_inspector_id: inspectorUuid,
         p_actual_weight_kg: inspectionData.actual_weight_kg,
         p_grade: inspectionData.grade,
         p_accepted_items: inspectionData.accepted_items_count,
@@ -1044,7 +1050,7 @@ export async function adjustWalletCreditInSupabase(userId: string, deltaAmount: 
     const { error } = await supabase.rpc('admin_adjust_wallet', {
       p_user_id: userId,
       p_amount: deltaAmount,
-      p_reason: reason || 'Manual credit adjustment by REVARA Admin',
+      p_reason: reason || 'Manual credit adjustment by REVRA Admin',
     })
 
     if (error) {
@@ -1063,10 +1069,12 @@ export async function adjustWalletCreditInSupabase(userId: string, deltaAmount: 
 
         await supabase.from('wallet_transactions').insert([
           {
-            user_id: userId,
+            wallet_id: w.id,
+            type: deltaAmount >= 0 ? 'credit_earned' : 'credit_used',
             amount: Math.abs(deltaAmount),
-            transaction_type: deltaAmount >= 0 ? 'credit' : 'debit',
-            reason: reason || 'Manual admin adjustment',
+            balance_after: newBalance,
+            reference_type: 'admin_adjustment',
+            description: reason || 'Manual admin adjustment',
             created_at: new Date().toISOString(),
           },
         ])
@@ -1078,7 +1086,7 @@ export async function adjustWalletCreditInSupabase(userId: string, deltaAmount: 
         {
           user_id: userId,
           title: deltaAmount >= 0 ? 'Wallet Credited' : 'Wallet Adjusted',
-          body: deltaAmount >= 0 ? `₹${deltaAmount.toLocaleString()} credits added to your REVARA wallet. Note: ${reason}` : `₹${Math.abs(deltaAmount).toLocaleString()} credits adjusted in your REVARA wallet. Note: ${reason}`,
+          body: deltaAmount >= 0 ? `₹${deltaAmount.toLocaleString()} credits added to your REVRA wallet. Note: ${reason}` : `₹${Math.abs(deltaAmount).toLocaleString()} credits adjusted in your REVRA wallet. Note: ${reason}`,
           type: 'credit_issued',
           reference_type: 'wallet',
           created_at: new Date().toISOString(),
@@ -1443,7 +1451,7 @@ export async function seedMasterDataInSupabase(): Promise<boolean> {
       price: 96.0,
       sku: '15628_5in1_gardening_hand_tool_set',
       stock: 120,
-      brand: 'REVARA UTILITY',
+      brand: 'REVRA UTILITY',
       is_featured: true,
       is_trending: true,
       is_new: true,
@@ -1477,7 +1485,7 @@ export async function seedMasterDataInSupabase(): Promise<boolean> {
       price: 97.0,
       sku: '10972_plastic_everyday_container_3pc',
       stock: 250,
-      brand: 'REVARA HOME',
+      brand: 'REVRA HOME',
       is_featured: false,
       is_trending: true,
       is_new: false,

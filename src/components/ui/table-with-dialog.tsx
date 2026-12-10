@@ -72,7 +72,7 @@ export function DataTable<T extends Record<string, unknown>>({
   bulkActions = [],
   filterComponent,
   pageSize = 10,
-  exportFilename = "revara-export",
+  exportFilename = "revra-export",
 }: DataTableProps<T>) {
   const [search, setSearch] = useState("")
   const [currentPage, setCurrentPage] = useState(1)

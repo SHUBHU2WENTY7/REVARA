@@ -43,7 +43,7 @@ export function ProductModal({ open, onOpenChange, product }: ProductModalProps)
   const [price, setPrice] = useState<number | "">("")
   const [stock, setStock] = useState<number | "">("")
   const [categoryId, setCategoryId] = useState<string>("")
-  const [brand, setBrand] = useState("REVARA")
+  const [brand, setBrand] = useState("REVRA")
   const [description, setDescription] = useState("")
   const [images, setImages] = useState<string[]>([])
   const [manualImageUrl, setManualImageUrl] = useState("")
@@ -127,7 +127,7 @@ export function ProductModal({ open, onOpenChange, product }: ProductModalProps)
       setPrice(product.price ?? "")
       setStock(product.stock ?? "")
       setCategoryId(product.category_id || "")
-      setBrand(product.brand || "REVARA")
+      setBrand(product.brand || "REVRA")
       setDescription(product.description || "")
       setImages(product.images || [])
       setIsLimited(Boolean(product.is_limited))
@@ -152,7 +152,7 @@ export function ProductModal({ open, onOpenChange, product }: ProductModalProps)
       setStock("")
       const initialCatId = state.categories[0]?.id || ""
       setCategoryId(initialCatId)
-      setBrand("REVARA")
+      setBrand("REVRA")
       setDescription("")
       setImages([])
       setIsLimited(false)
@@ -213,7 +213,7 @@ export function ProductModal({ open, onOpenChange, product }: ProductModalProps)
         price: Number(price),
         stock: Number(stock),
         category_id: categoryId || null,
-        brand: brand.trim() || "REVARA",
+        brand: brand.trim() || "REVRA",
         description: description.trim(),
         is_limited: isLimited,
         is_trending: isTrending,
@@ -258,7 +258,7 @@ export function ProductModal({ open, onOpenChange, product }: ProductModalProps)
                 {product ? "Edit Product Listing" : "Drop New Product Catalog Item"}
               </DialogTitle>
               <DialogDescription>
-                Synchronized with the REVARA live catalog and inventory movements.
+                Synchronized with the REVRA live catalog and inventory movements.
               </DialogDescription>
             </div>
           </div>
@@ -431,7 +431,7 @@ export function ProductModal({ open, onOpenChange, product }: ProductModalProps)
                 Brand Label
               </label>
               <Input
-                placeholder="REVARA UTILITY"
+                placeholder="REVRA UTILITY"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
               />

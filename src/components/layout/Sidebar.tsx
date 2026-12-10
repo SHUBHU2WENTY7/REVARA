@@ -177,7 +177,7 @@ export function Sidebar({
             {(!isCollapsed || isMobileOpen) && (
               <div className="overflow-hidden">
                 <h1 className="font-bold text-sm tracking-wider font-['Manrope'] text-[var(--text)]">
-                  REVARA
+                  REVRA
                 </h1>
                 <p className="text-[10px] font-mono tracking-widest uppercase text-[var(--muted)]">
                   COMMAND CENTER

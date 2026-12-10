@@ -49,7 +49,7 @@ export function MobileRedirectBanner() {
 
           <div className="space-y-2">
             <h2 className="text-xl font-bold text-white tracking-wide">
-              Return to REVARA Mobile App
+              Return to REVRA Mobile App
             </h2>
             <p className="text-xs text-slate-400 leading-relaxed">
               You signed in via Google Authentication. Tap below to launch your session inside the mobile app.
@@ -61,7 +61,7 @@ export function MobileRedirectBanner() {
               href={appDeepLink}
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-indigo-600/40 transition-all"
             >
-              <span>Open REVARA App</span>
+              <span>Open REVRA App</span>
               <ExternalLink className="h-4 w-4" />
             </a>
 
