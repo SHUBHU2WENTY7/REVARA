@@ -1,5 +1,5 @@
 // ==============================================================================
-// REVARA DASHBOARD — REAL-TIME DATA HOOK
+// REVRA DASHBOARD — REAL-TIME DATA HOOK
 // Reactive state with live Supabase Postgres subscriptions
 // ==============================================================================
 
@@ -78,7 +78,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       const data = await fetchAllRealtimeData()
       setState(data)
     } catch (err) {
-      console.error('[REVARA] Error refreshing data:', err)
+      console.error('[REVRA] Error refreshing data:', err)
       toast.error('Failed to sync data with Supabase')
     } finally {
       setIsLoading(false)

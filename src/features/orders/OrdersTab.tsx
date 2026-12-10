@@ -82,7 +82,7 @@ export function OrdersTab({ onSelectOrder }: OrdersTabProps) {
       render: (o) => {
         const c = state.profiles.find((p) => p.id === o.user_id)
         const name = c?.full_name || o.customer_name || "Collector"
-        const email = c?.email || o.customer_email || "collector@revara.in"
+        const email = c?.email || o.customer_email || "collector@revra.in"
         const phone = c?.phone || (o as any).customer_phone || "+91 98765 43210"
 
         return (
@@ -278,7 +278,7 @@ export function OrdersTab({ onSelectOrder }: OrdersTabProps) {
           keyExtractor={(o) => o.id}
           searchPlaceholder="Search order ID, collector name, or tracking AWB..."
           onRowClick={(o) => onSelectOrder(o as unknown as Order)}
-          exportFilename="revara-orders"
+          exportFilename="revra-orders"
           bulkActions={[
             {
               label: "Mark Confirmed",

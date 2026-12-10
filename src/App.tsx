@@ -178,7 +178,7 @@ function DashboardShell() {
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080C14]">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin" />
-          <p className="text-xs font-mono text-[var(--muted)]">Verifying REVARA Admin Session...</p>
+          <p className="text-xs font-mono text-[var(--muted)]">Verifying REVRA Admin Session...</p>
         </div>
       </div>
     )
@@ -202,7 +202,7 @@ function DashboardShell() {
       className="min-h-screen text-[var(--text)] transition-colors duration-200 relative selection:bg-[var(--primary)] selection:text-white"
       style={{ backgroundColor: "var(--bg)" }}
     >
-      {/* Revara Operations Navigation Sidebar */}
+      {/* REVRA Operations Navigation Sidebar */}
       <Sidebar
         currentTab={currentTab}
         onSelectTab={(tab) => {
@@ -222,7 +222,7 @@ function DashboardShell() {
         currentTab={currentTab}
         onSelectTab={(tab) => setCurrentTab(tab as TabId)}
         onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
-        brandName="REVARA"
+        brandName="REVRA"
         brandSubtitle="Circular Luxury Operations"
         pendingOrdersCount={pendingOrdersCount}
         pendingExchangesCount={pendingExchangeCount}

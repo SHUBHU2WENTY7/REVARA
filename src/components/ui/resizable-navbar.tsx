@@ -93,7 +93,7 @@ export function ResizableNavbar({
             <Layers className="h-4 w-4 text-white" />
           </div>
           <span className="font-bold text-sm tracking-wider text-white hidden sm:inline-block font-sans">
-            REVARA
+            REVRA
           </span>
         </div>
 
@@ -193,7 +193,7 @@ export function ResizableNavbar({
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
                 <p className="text-xs font-semibold leading-none text-white">
-                  {admin?.displayName || "REVARA Admin"}
+                  {admin?.displayName || "REVRA Admin"}
                 </p>
                 <p className="text-[11px] leading-none text-slate-400 truncate">
                   {admin?.email}

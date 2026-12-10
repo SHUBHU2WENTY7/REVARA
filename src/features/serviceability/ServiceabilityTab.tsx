@@ -188,7 +188,7 @@ export function ServiceabilityTab({ onOpenPincodeModal }: ServiceabilityTabProps
           columns={pinColumns as ColumnDef<ServiceablePincode & Record<string, unknown>>[]}
           keyExtractor={(p) => p.pincode}
           searchPlaceholder="Search PIN code, hub name, or city..."
-          exportFilename="revara-serviceable-pins"
+          exportFilename="revra-serviceable-pins"
         />
       </div>
 
@@ -213,7 +213,7 @@ export function ServiceabilityTab({ onOpenPincodeModal }: ServiceabilityTabProps
           columns={waitlistColumns as ColumnDef<CityWaitlistEntry & Record<string, unknown>>[]}
           keyExtractor={(w) => w.id}
           searchPlaceholder="Search waitlist by PIN, collector, or phone..."
-          exportFilename="revara-expansion-waitlist"
+          exportFilename="revra-expansion-waitlist"
         />
       </div>
     </div>

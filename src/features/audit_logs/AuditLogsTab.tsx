@@ -110,7 +110,7 @@ export function AuditLogsTab() {
         keyExtractor={(a) => a.id}
         searchPlaceholder="Search action, entity type, reason, or admin..."
         onRowClick={(a) => setSelectedLog(a as unknown as AuditLog)}
-        exportFilename="revara-audit-logs"
+        exportFilename="revra-audit-logs"
       />
 
       {/* Audit Log Diff Dialog */}

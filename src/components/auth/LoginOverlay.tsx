@@ -82,7 +82,7 @@ export function LoginOverlay() {
           <div className="mx-auto h-12 w-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-600/30">
             <Layers className="h-6 w-6 text-white" />
           </div>
-          <h1 className="text-xl font-bold tracking-wider text-white">REVARA</h1>
+          <h1 className="text-xl font-bold tracking-wider text-white">REVRA</h1>
           <p className="text-xs font-mono uppercase tracking-widest text-slate-400">
             OPERATIONS COMMAND CENTER
           </p>

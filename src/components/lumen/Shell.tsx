@@ -63,7 +63,7 @@ export function Shell({
   currentTab,
   onSelectTab,
   onToggleMobileSidebar,
-  brandName = "REVARA",
+  brandName = "REVRA",
   brandSubtitle = "Circular Luxury Operations",
   pendingOrdersCount = 14,
   pendingExchangesCount = 0,

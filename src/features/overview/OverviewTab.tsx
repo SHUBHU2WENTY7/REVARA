@@ -115,7 +115,7 @@ export function OverviewTab({
               Dashboard
             </h1>
             <p className="text-[12px] text-[var(--muted)] hidden sm:block">
-              REVARA Central Circular Operations & Commerce Telemetry
+              REVRA Central Circular Operations & Commerce Telemetry
             </p>
           </div>
 

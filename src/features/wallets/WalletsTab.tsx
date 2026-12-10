@@ -187,7 +187,7 @@ export function WalletsTab({ onOpenAdjustModal }: WalletsTabProps) {
         columns={columns as ColumnDef<Wallet & Record<string, unknown>>[]}
         keyExtractor={(w) => w.user_id}
         searchPlaceholder="Search customer ID or profile..."
-        exportFilename="revara-wallets"
+        exportFilename="revra-wallets"
       />
     </div>
   )

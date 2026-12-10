@@ -51,7 +51,7 @@ export function ProductsTab({
       return {
         id: p.id,
         title: p.name,
-        category: cat?.name || p.brand || "REVARA",
+        category: cat?.name || p.brand || "REVRA",
         src:
           p.images?.[0] ||
           "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&auto=format&fit=crop&q=80",
@@ -382,7 +382,7 @@ export function ProductsTab({
           keyExtractor={(p) => p.id}
           searchPlaceholder="Search product name, SKU, or category..."
           onRowClick={(p) => onOpenProductModal(p as unknown as Product)}
-          exportFilename="revara-products"
+          exportFilename="revra-products"
         />
       )}
     </div>

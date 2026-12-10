@@ -273,7 +273,7 @@ export function ExchangeInspectionSheet({
                 <CheckCircle2 className="h-8 w-8 text-emerald-400 mx-auto" />
                 <h4 className="text-sm font-bold text-white">Inspection Completed & Credited</h4>
                 <p className="text-xs text-emerald-300">
-                  Awarded: <strong className="font-mono text-white">₹{exchange.final_credits || finalCredits}</strong> REVARA Credits
+                  Awarded: <strong className="font-mono text-white">₹{exchange.final_credits || finalCredits}</strong> REVRA Credits
                   <br />
                   Grade: <strong className="uppercase font-mono text-white">{grade}</strong> | Weight: <strong className="font-mono text-white">{weight} kg</strong>
                 </p>

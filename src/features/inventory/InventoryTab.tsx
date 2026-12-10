@@ -268,7 +268,7 @@ export function InventoryTab({ onOpenProductModal }: InventoryTabProps) {
         keyExtractor={(p) => p.id}
         searchPlaceholder="Search product title or SKU..."
         onRowClick={(p) => onOpenProductModal(p as unknown as Product)}
-        exportFilename="revara-inventory"
+        exportFilename="revra-inventory"
       />
     </div>
   )

@@ -1,5 +1,5 @@
 // ==============================================================================
-// REVARA DASHBOARD — FIREBASE AUTH INTEGRATION
+// REVRA DASHBOARD — FIREBASE AUTH INTEGRATION
 // Seamless authentication via Firebase Auth (Google, GitHub, Email/Password)
 // ==============================================================================
 
@@ -43,6 +43,8 @@ const CLAIMED_ADMINS_KEY = "revara_claimed_admins"
 
 // List of pre-authorized admin emails & domain whitelist
 const PRE_AUTHORIZED_EMAILS = [
+  "admin@revra.in",
+  "admin@revra.shopping",
   "admin@revara.in",
   "admin@revara.shopping",
 ]

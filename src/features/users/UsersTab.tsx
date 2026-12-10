@@ -209,7 +209,7 @@ export function UsersTab({ onOpenTargetedBroadcast }: UsersTabProps) {
         keyExtractor={(p) => p.id}
         searchPlaceholder="Search collector by name, email, or user ID..."
         onRowClick={(p) => setSelectedProfile(p as unknown as Profile)}
-        exportFilename="revara-customers"
+        exportFilename="revra-customers"
       />
 
       {/* Customer 360 Profile Sheet */}
@@ -230,7 +230,7 @@ export function UsersTab({ onOpenTargetedBroadcast }: UsersTabProps) {
                   </Avatar>
                   <div>
                     <SheetTitle className="text-base text-[var(--text)]">
-                      {selectedProfile.full_name || "REVARA Collector"}
+                      {selectedProfile.full_name || "REVRA Collector"}
                     </SheetTitle>
                     <SheetDescription className="font-mono text-xs text-[var(--muted)]">
                       {selectedProfile.email || selectedProfile.id}
