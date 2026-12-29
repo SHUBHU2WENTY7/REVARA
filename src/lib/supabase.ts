@@ -19,6 +19,7 @@ import type {
   AuditLog,
   Profile,
   Address,
+  SystemError,
 } from '@/types'
 
 export const SUPABASE_URL =
@@ -490,6 +491,7 @@ export async function fetchAllRealtimeData(): Promise<DashboardState> {
     couponsRes,
     auditRes,
     notifRes,
+    sysErrRes,
   ] = await Promise.all([
     supabase.from('products').select('*').order('created_at', { ascending: false }),
     supabase.from('categories').select('*').order('sort_order', { ascending: true }),
@@ -509,6 +511,7 @@ export async function fetchAllRealtimeData(): Promise<DashboardState> {
     supabase.from('coupons').select('*').order('created_at', { ascending: false }),
     supabase.from('audit_logs').select('*').order('created_at', { ascending: false }),
     supabase.from('notifications').select('*').order('created_at', { ascending: false }),
+    supabase.from('system_errors').select('*').order('created_at', { ascending: false }).limit(200),
   ])
 
   // Merge audit logs (DB + Local Forensic Trail)
@@ -734,6 +737,7 @@ export async function fetchAllRealtimeData(): Promise<DashboardState> {
     coupons: mergedCoupons,
     auditLogs: mergedAuditLogs,
     notifications: notifRes.data || [],
+    systemErrors: ((sysErrRes?.data || []) as SystemError[]),
     isConnected: true,
     lastSyncTime: new Date(),
   }
@@ -792,6 +796,9 @@ export function setupRealtimeListener(onEventCallback: (type: string, payload: u
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'city_waitlist' }, (payload) => {
       onEventCallback('waitlist', payload)
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'system_errors' }, (payload) => {
+      onEventCallback('system_error', payload)
     })
     .subscribe((status) => {
       console.log('[REVRA Realtime Status]:', status)
@@ -1211,14 +1218,22 @@ export async function deleteReviewInSupabase(reviewId: string): Promise<{ succes
 }
 
 export async function createPincodeInSupabase(pincodeData: Partial<ServiceablePincode>): Promise<{ data: ServiceablePincode | null; error: Error | null }> {
+  const rawStatus = pincodeData.status || 'active'
+  const safeStatus: 'active' | 'coming_soon' | 'not_supported' =
+    rawStatus === 'coming_soon'
+      ? 'coming_soon'
+      : rawStatus === 'not_supported' || rawStatus === 'inactive' || rawStatus === 'suspended'
+        ? 'not_supported'
+        : 'active'
+
   const cleanData = {
-    pincode: pincodeData.pincode!,
+    pincode: pincodeData.pincode!.trim(),
     city_name: pincodeData.city_name || 'Corridor',
     state: pincodeData.state || 'Maharashtra',
-    status: pincodeData.status || 'active',
-    active_route_available: pincodeData.active_route_available ?? true,
+    status: safeStatus,
+    active_route_available: safeStatus === 'active' ? (pincodeData.active_route_available ?? true) : false,
   }
-  const { data, error } = await supabase.from('serviceable_pincodes').upsert([cleanData]).select().single()
+  const { data, error } = await supabase.from('serviceable_pincodes').upsert([cleanData], { onConflict: 'pincode' }).select().single()
   if (!error && data) {
     await logAuditInSupabase('CREATE_PINCODE', 'serviceable_pincodes', cleanData.pincode, null, cleanData, `Added serviceable PIN ${cleanData.pincode}`)
     return { data, error: null }
@@ -1226,10 +1241,44 @@ export async function createPincodeInSupabase(pincodeData: Partial<ServiceablePi
   return { data: null, error: error ? new Error(error.message) : null }
 }
 
-export async function updatePincodeInSupabase(pincode: string, status: 'active' | 'inactive' | 'suspended', activeRoute: boolean): Promise<{ success: boolean; error: Error | null }> {
-  const { error } = await supabase.from('serviceable_pincodes').update({ status, active_route_available: activeRoute }).eq('pincode', pincode)
+export async function updatePincodeInSupabase(
+  pincode: string,
+  status: 'active' | 'coming_soon' | 'not_supported' | 'inactive' | 'suspended',
+  activeRoute: boolean
+): Promise<{ success: boolean; error: Error | null }> {
+  const safeStatus: 'active' | 'coming_soon' | 'not_supported' =
+    status === 'coming_soon'
+      ? 'coming_soon'
+      : status === 'not_supported' || status === 'inactive' || status === 'suspended'
+        ? 'not_supported'
+        : 'active'
+
+  const { error } = await supabase
+    .from('serviceable_pincodes')
+    .update({ status: safeStatus, active_route_available: safeStatus === 'active' ? activeRoute : false })
+    .eq('pincode', pincode)
   if (!error) {
-    await logAuditInSupabase('UPDATE_PINCODE_STATUS', 'serviceable_pincodes', pincode, null, { status, activeRoute }, `Updated PIN ${pincode} to ${status}`)
+    await logAuditInSupabase('UPDATE_PINCODE_STATUS', 'serviceable_pincodes', pincode, null, { status: safeStatus, activeRoute }, `Updated PIN ${pincode} to ${safeStatus}`)
+    return { success: true, error: null }
+  }
+  return { success: false, error: error ? new Error(error.message) : null }
+}
+
+export async function resolveSystemErrorInSupabase(errorId: string, resolved: boolean): Promise<{ success: boolean; error: Error | null }> {
+  const { error } = await supabase
+    .from('system_errors')
+    .update({ resolved })
+    .eq('id', errorId)
+  if (!error) {
+    await logAuditInSupabase(resolved ? 'RESOLVE_ERROR' : 'REOPEN_ERROR', 'system_errors', errorId, null, { resolved }, `Marked error ${resolved ? 'resolved' : 'open'}`)
+    return { success: true, error: null }
+  }
+  return { success: false, error: error ? new Error(error.message) : null }
+}
+
+export async function deleteSystemErrorInSupabase(errorId: string): Promise<{ success: boolean; error: Error | null }> {
+  const { error } = await supabase.from('system_errors').delete().eq('id', errorId)
+  if (!error) {
     return { success: true, error: null }
   }
   return { success: false, error: error ? new Error(error.message) : null }

@@ -48,6 +48,7 @@ const initialDashboardState: DashboardState = {
   coupons: [],
   auditLogs: [],
   notifications: [],
+  systemErrors: [],
   isConnected: false,
   lastSyncTime: null,
 }
@@ -61,6 +62,9 @@ interface DashboardContextType {
     pendingOrders: number
     lowStock: number
     pendingExchanges: number
+    openErrors: number
+    openComplaints: number
+    waitlistCount: number
   }
 }
 
@@ -89,7 +93,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     refreshData()
 
-    const channel = setupRealtimeListener((type) => {
+    const channel = setupRealtimeListener((type, payload) => {
       playLiveAlertSound()
       refreshData()
 
@@ -101,6 +105,31 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
         toast.info('New Garment Trade-In!', {
           description: 'A collector submitted items for appraisal.',
         })
+      } else if (type === 'waitlist') {
+        const rec = (payload as { new?: { pincode?: string; city?: string; name?: string } })?.new
+        toast.success('New City Waitlist Vote!', {
+          description: rec?.pincode
+            ? `${rec.name || 'A collector'} voted for PIN ${rec.pincode}${rec.city ? ` (${rec.city})` : ''}.`
+            : 'A collector joined the expansion waitlist.',
+        })
+      } else if (type === 'pincode') {
+        toast.info('Corridor Pincode Synced', {
+          description: 'Active delivery corridors updated across dashboard & app.',
+        })
+      } else if (type === 'system_error') {
+        const rec = (payload as { eventType?: string; new?: { source?: string; error_code?: string; metadata?: { is_complaint?: boolean; user_message?: string } } })
+        if (rec?.eventType === 'INSERT') {
+          const isComplaint = rec.new?.source === 'user_complaint' || rec.new?.metadata?.is_complaint
+          if (isComplaint) {
+            toast.error('User Error Complaint Received!', {
+              description: `${rec.new?.error_code || 'Alert'}: ${rec.new?.metadata?.user_message || 'User reported an app issue.'}`,
+            })
+          } else {
+            toast.warning('App Error Logged', {
+              description: `${rec.new?.error_code || 'ERR'} from ${rec.new?.source || 'app'}.`,
+            })
+          }
+        }
       }
     })
 
@@ -119,6 +148,12 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     (e) => e.status === 'submitted' || e.status === 'in_transit'
   ).length
 
+  const openErrors = state.systemErrors.filter((e) => !e.resolved).length
+  const openComplaints = state.systemErrors.filter(
+    (e) => !e.resolved && (e.source === 'user_complaint' || e.metadata?.is_complaint)
+  ).length
+  const waitlistCount = state.cityWaitlist.length
+
   return React.createElement(
     DashboardContext.Provider,
     {
@@ -131,6 +166,9 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
           pendingOrders,
           lowStock,
           pendingExchanges,
+          openErrors,
+          openComplaints,
+          waitlistCount,
         },
       },
     },

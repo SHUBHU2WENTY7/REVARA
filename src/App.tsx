@@ -41,6 +41,7 @@ const ReviewsTab = lazy(() => import("@/features/reviews/ReviewsTab").then(m => 
 const CouponsTab = lazy(() => import("@/features/coupons/CouponsTab").then(m => ({ default: m.CouponsTab })))
 const NotificationsTab = lazy(() => import("@/features/notifications/NotificationsTab").then(m => ({ default: m.NotificationsTab })))
 const ServiceabilityTab = lazy(() => import("@/features/serviceability/ServiceabilityTab").then(m => ({ default: m.ServiceabilityTab })))
+const ErrorsTab = lazy(() => import("@/features/errors/ErrorsTab").then(m => ({ default: m.ErrorsTab })))
 const AuditLogsTab = lazy(() => import("@/features/audit_logs/AuditLogsTab").then(m => ({ default: m.AuditLogsTab })))
 const SettingsTab = lazy(() => import("@/features/settings/SettingsTab").then(m => ({ default: m.SettingsTab })))
 
@@ -199,8 +200,7 @@ function DashboardShell() {
 
   return (
     <div
-      className="min-h-screen text-[var(--text)] transition-colors duration-200 relative selection:bg-[var(--primary)] selection:text-white"
-      style={{ backgroundColor: "var(--bg)" }}
+      className="min-h-screen text-[var(--text)] transition-colors duration-200 relative selection:bg-[var(--primary)] selection:text-white obsidian-dot-canvas"
     >
       {/* REVRA Operations Navigation Sidebar */}
       <Sidebar
@@ -317,6 +317,8 @@ function DashboardShell() {
                   onOpenPincodeModal={() => setPincodeModalOpen(true)}
                 />
               )}
+
+              {currentTab === "errors" && <ErrorsTab />}
 
               {currentTab === "audit_logs" && <AuditLogsTab />}
 
