@@ -35,6 +35,7 @@ export type TabId =
   | 'messages'
   | 'automations'
   | 'serviceability'
+  | 'errors'
   | 'audit_logs'
   | 'settings'
 
@@ -220,7 +221,7 @@ export interface ServiceablePincode {
   pincode: string
   city_name: string
   state: string
-  status: 'active' | 'inactive' | 'suspended'
+  status: 'active' | 'coming_soon' | 'not_supported' | 'inactive' | 'suspended'
   active_route_available: boolean
   city_id?: string | null
   created_at?: string
@@ -238,11 +239,39 @@ export interface City {
 
 export interface CityWaitlistEntry {
   id: string
-  city_id?: string
+  user_id?: string | null
+  city_id?: string | null
   pincode: string
-  collector_name?: string
-  phone?: string
-  estimated_garments?: number
+  name?: string | null
+  city?: string | null
+  collector_name?: string | null
+  phone?: string | null
+  estimated_items?: number | null
+  estimated_garments?: number | null
+  estimated_weight_kg?: number | null
+  created_at: string
+}
+
+export interface SystemError {
+  id: string
+  error_code: string
+  severity: 'warning' | 'error' | 'critical'
+  source: string
+  message: string
+  stack_trace?: string | null
+  user_id?: string | null
+  platform?: string
+  metadata?: {
+    is_complaint?: boolean
+    user_message?: string
+    technical_error?: string
+    screen?: string
+    user_email?: string
+    user_name?: string
+    ui_title?: string
+    [key: string]: unknown
+  } | null
+  resolved: boolean
   created_at: string
 }
 
@@ -342,6 +371,7 @@ export interface DashboardState {
   coupons: Coupon[]
   auditLogs: AuditLog[]
   notifications: Notification[]
+  systemErrors: SystemError[]
   isConnected: boolean
   lastSyncTime: Date | null
 }

@@ -7,7 +7,7 @@ export function useTheme() {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("lumen_theme") as Theme | null
       if (stored === "light" || stored === "dark") return stored
-      return document.documentElement.classList.contains("dark") ? "dark" : "light"
+      return "dark"
     }
     return "dark"
   })

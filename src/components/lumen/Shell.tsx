@@ -12,6 +12,7 @@ import {
   Tag,
   Star,
   MapPin,
+  Bug,
   ShieldCheck,
   Settings,
   Sparkles,
@@ -55,6 +56,7 @@ const tabTitles: Record<string, string> = {
   coupons: "Coupons",
   notifications: "Push Alerts",
   serviceability: "Corridors",
+  errors: "Errors & Complaints",
   audit_logs: "Audit Trail",
   settings: "Settings",
 }
@@ -95,6 +97,7 @@ export function Shell({
     { id: "coupons", label: "Coupons & Promos", icon: Tag },
     { id: "notifications", label: "Push Alerts", icon: Bell },
     { id: "serviceability", label: "PINs & Corridors", icon: MapPin },
+    { id: "errors", label: "Errors & Complaints", icon: Bug },
     { id: "audit_logs", label: "Forensic Audit Trail", icon: ShieldCheck },
     { id: "settings", label: "Database & Master Seed", icon: Settings },
   ]

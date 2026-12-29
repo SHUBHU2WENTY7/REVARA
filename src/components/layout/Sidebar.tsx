@@ -19,6 +19,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Shield,
+  Bug,
   X,
   Search,
   Sun,
@@ -49,7 +50,7 @@ interface NavSection {
     id: TabId
     label: string
     icon: React.ComponentType<{ className?: string }>
-    badgeKey?: "pendingOrders" | "lowStock" | "pendingExchanges"
+    badgeKey?: "pendingOrders" | "lowStock" | "pendingExchanges" | "openErrors"
     isLiveBadge?: boolean
   }[]
 }
@@ -106,6 +107,7 @@ export function Sidebar({
       title: "Network & Controls",
       items: [
         { id: "serviceability", label: "PINs & Corridors", icon: MapPin },
+        { id: "errors", label: "Errors & Complaints", icon: Bug, badgeKey: "openErrors" },
         { id: "audit_logs", label: "Forensic Audit Trail", icon: ShieldCheck },
         { id: "settings", label: "Database & Master Seed", icon: Settings },
       ],
